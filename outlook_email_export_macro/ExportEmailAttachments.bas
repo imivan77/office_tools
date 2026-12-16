@@ -6,7 +6,7 @@ Option Explicit
 ' ------------------------------------------------------------------------------
 ' For each selected email in Outlook (Explorer single/multi-select or an open
 ' Inspector window), creates a folder under ASSIGNED_PATH named:
-'     <Subject> DD_MM_YYYY HH_mm_ss
+'     <Subject> DD_MM_YYYY HH_mm
 ' (with Windows-invalid folder characters replaced) and saves all downloadable
 ' attachments into that folder.
 '
@@ -295,7 +295,7 @@ Private Function TryGetHtmlBody(ByVal mail As Outlook.MailItem) As String
 End Function
 
 ' ------------------------------------------------------------------------------
-' Builds a Windows-safe folder name: <Subject> DD_MM_YYYY HH_mm_ss
+' Builds a Windows-safe folder name: <Subject> DD_MM_YYYY HH_mm
 ' ------------------------------------------------------------------------------
 Private Function BuildEmailFolderName(ByVal mail As Outlook.MailItem, ByVal basePath As String) As String
     Dim rawSubject As String
@@ -313,8 +313,8 @@ Private Function BuildEmailFolderName(ByVal mail As Outlook.MailItem, ByVal base
     End If
 
     sentTimestamp = GetEmailTimestamp(mail)
-    rawDateText = Format$(sentTimestamp, "dd_mm_yyyy hh\:nn\:ss")
-    safeDateText = SanitizePathComponent(rawDateText, "00_00_0000 00_00_00")
+    rawDateText = Format$(sentTimestamp, "dd_mm_yyyy hh\:nn")
+    safeDateText = SanitizePathComponent(rawDateText, "00_00_0000 00_00")
 
     safeSubject = SanitizePathComponent(rawSubject, "(No Subject)")
 

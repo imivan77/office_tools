@@ -5,7 +5,7 @@ A Classic Outlook (Windows Desktop) VBA macro that exports downloadable attachme
 ## Features
 
 - **Flexible selection**: Works on a single selected email, multiple selected emails in Outlook's mail list (Explorer), or an open email window (Inspector).
-- **Consistent folder naming**: Creates one folder per email named `<Subject> DD_MM_YYYY HH_mm_ss` (from `<Subject> DD_MM_YYYY HH:mm:ss` with Windows-invalid characters `\ / : * ? " < > |` and control characters automatically replaced).
+- **Consistent folder naming**: Creates one folder per email named `<Subject> DD_MM_YYYY HH_mm` (from `<Subject> DD_MM_YYYY HH:mm` with Windows-invalid characters `\ / : * ? " < > |` and control characters automatically replaced).
 - **Skips inline signature images**: Uses MAPI attachment properties (`PR_ATTACHMENT_HIDDEN`, `PR_ATTACH_FLAGS`, and `cid:` references in `HTMLBody`) to skip inline/embedded images while keeping genuine image attachments.
 - **No empty folders**: Emails without downloadable attachments are skipped cleanly.
 - **Safe filenames & paths**: Handles Unicode subjects/filenames, Windows reserved device names (`CON`, `NUL`, `COM1`, etc.), long path truncation (`MAX_PATH`), and duplicate attachment filenames (`file (1).pdf`, `file (2).pdf`).
@@ -58,7 +58,7 @@ Private Const INCLUDE_EMBEDDED_ITEMS As Boolean = True
 | Constant | Default | Description |
 | --- | --- | --- |
 | `ASSIGNED_PATH` | `"C:\OutlookExports"` | Root directory where email folders will be created (missing folders are created automatically). Supports local paths and UNC paths (`\\Server\Share\Folder`). |
-| `INVALID_CHAR_REPLACEMENT` | `"_"` | Replacement string for characters forbidden in Windows folder/file names (`\ / : * ? " < > |`), including the colons in `HH:mm:ss`. Change to `"-"` if you prefer `09-30-45`. |
+| `INVALID_CHAR_REPLACEMENT` | `"_"` | Replacement string for characters forbidden in Windows folder/file names (`\ / : * ? " < > |`), including the colon in `HH:mm`. Change to `"-"` if you prefer `09-30`. |
 | `MAX_SUBJECT_LENGTH` | `100` | Maximum length for the sanitized subject portion of the folder name (also automatically capped further if `ASSIGNED_PATH` is deeply nested to stay under Windows' path limit). |
 | `SKIP_INLINE_IMAGES` | `True` | Skips inline/embedded images (e.g., email signature logos). Set to `False` to export every image attachment. |
 | `INCLUDE_EMBEDDED_ITEMS` | `True` | Exports attached/forwarded `.msg` emails (`olEmbeddeditem`). Set to `False` to export only standard file attachments (`olByValue`). |
@@ -67,9 +67,9 @@ Private Const INCLUDE_EMBEDDED_ITEMS As Boolean = True
 
 | Email Subject | Sent Date & Time | Created Folder Name (default `_`) |
 | --- | --- | --- |
-| `Quarterly Report` | 14 Dec 2026 09:30:45 | `Quarterly Report 14_12_2026 09_30_45` |
-| `Re: Q4 / Budget: *Final*?` | 14 Dec 2026 16:05:09 | `Re_ Q4 _ Budget_ _Final__ 14_12_2026 16_05_09` |
-| *(empty subject)* | 14 Dec 2026 08:00:00 | `(No Subject) 14_12_2026 08_00_00` |
+| `Quarterly Report` | 14 Dec 2026 09:30 | `Quarterly Report 14_12_2026 09_30` |
+| `Re: Q4 / Budget: *Final*?` | 14 Dec 2026 16:05 | `Re_ Q4 _ Budget_ _Final__ 14_12_2026 16_05` |
+| *(empty subject)* | 14 Dec 2026 08:00 | `(No Subject) 14_12_2026 08_00` |
 
 *(For unsent draft emails where `SentOn` is unset, the macro falls back to `ReceivedTime`, `CreationTime`, or the current time.)*
 
